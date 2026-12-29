@@ -68,6 +68,15 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline
 .hero-inner { grid-area: 1 / 1; display: grid; place-items: center; padding-block: clamp(2rem, 8vw, 7rem); }
 .hero img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center 38%; }
 .hero { position: relative; }
+.welcome-hero {
+  margin: 0;
+}
+.welcome-hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
 
 .hero-panel { width: min(100%, 61.625rem); text-align: center; background: var(--surface); border: clamp(.5rem, 1.2vw, 1rem) solid var(--surface); box-shadow: 0 8px 56px #0003, inset 0 0 0 2px var(--gold); padding: clamp(1rem, 4vw, 3rem); }
 .brand { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
