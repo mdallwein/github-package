@@ -1,0 +1,365 @@
+@font-face {
+  font-family: Arvo;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/arvo-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-800.ttf") format("truetype");
+}
+:root {
+  color-scheme: dark;
+  --unc-blue: #013c65;
+  --navy: #002b49;
+  --gold: #f6b000;
+  --paper: #002b49;
+  --surface: #013c65;
+  --text: #f2f4f8;
+  --line: #5d7389;
+  --muted: #d4dde7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); overflow-wrap: anywhere; font: 1.0625rem/1.65 Roboto, system-ui, sans-serif; }
+a { color: var(--gold); text-underline-offset: .22em; }
+main:focus { outline: none; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.wrap { width: min(92%, 70rem); min-inline-size: 0; margin-inline: auto; }
+.skip { position: absolute; z-index: 10; top: .5rem; left: .5rem; padding: .5rem 1rem; background: var(--surface); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+/* UNC homepage-inspired masthead and framed hero. */
+.masthead { background: var(--surface); border-block-end: 1px solid var(--line); }
+.masthead-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .65rem; }
+.unc-logo { display: block; inline-size: min(100%, 15.625rem); }
+.unc-logo img { display: block; inline-size: 100%; block-size: auto; }
+.hero { display: grid; isolation: isolate; color: var(--text); background: var(--unc-blue); }
+.hero-inner { grid-area: 1 / 1; display: grid; place-items: center; padding-block: clamp(2rem, 8vw, 7rem); }
+.hero img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center 38%; }
+.hero { position: relative; }
+
+.hero-panel { width: min(100%, 61.625rem); text-align: center; background: var(--surface); border: clamp(.5rem, 1.2vw, 1rem) solid var(--surface); box-shadow: 0 8px 56px #0003, inset 0 0 0 2px var(--gold); padding: clamp(1rem, 4vw, 3rem); }
+.brand { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3 { font-family: Arvo, Rockwell, Georgia, serif; line-height: 1.09; }
+h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem); margin: .45rem 0; letter-spacing: -.045em; }
+.subtitle { font-size: clamp(1.125rem, 1rem + .8vw, 1.55rem); margin: .55rem 0 1.25rem; color: var(--text); font-weight: 700; }
+.when, .venue, .conducted { margin: .2rem 0; }
+.conducted { margin-top: .85rem; }
+nav ul { margin: 0; padding: .35rem 0; display: flex; flex-wrap: wrap; list-style: none; gap: 0 .5rem; }
+nav a { display: flex; align-items: center; min-height: 44px; padding: .65rem .75rem; font-weight: 700; color: var(--text); text-decoration: none; border-block-end: .18rem solid transparent; }
+.text-size-button,
+.print-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--gold);
+  background: var(--navy);
+  color: var(--gold);
+  font: 800 1rem/1 Roboto, system-ui, sans-serif;
+  cursor: pointer;
+}
+.text-size-button {
+  border-radius: .35rem;
+  padding: .65rem .75rem;
+  white-space: nowrap;
+}
+main > section { padding-block: clamp(2rem, 6vw, 5rem); }
+#program { background: #013c65; }
+#artists { background: #00375e; }
+#translations { background: #013c65; }
+#personnel { background: #00375e; }
+#welcome { background: #013c65; }
+#land { background: #00375e; }
+#upcoming { background: #00375e; }
+#survey { background: #013c65; }
+#advertisements { background: #013c65; }
+h2 { font-size: clamp(1.875rem, 1.5rem + 2vw, 3.15rem); margin: 0 0 1rem; }
+h3 {font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);margin: 0 0 0.5rem;}
+h4 { font-family: Arvo, Rockwell, Georgia, serif; font-size: 1.05rem; margin: 0; }
+details { background: var(--surface); border: 1px solid var(--line); margin-block: .65rem; }
+#welcome details,
+#translations details {
+  background: #0a4a72;
+  border-color: #6d879d;
+}
+.piece-card {
+  background: #0a4a72;
+  border: 1px solid #6d879d;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-inline-start: .25rem solid var(--gold);
+}
+.credits, .composer, .pieces p, .legend, .role { color: var(--muted); }
+.credits { margin: 0 0 .8rem; }
+.pieces { display: grid; gap: .85rem; list-style: none; padding: 0; margin: 0; }
+.piece-card .composer { text-align: left; font-weight: 700; }
+.piece-card .composer, .piece-card p:not(.ensemble-name) { margin: .35rem 0 0; }
+summary { cursor: pointer; min-height: 44px; padding: .85rem 1rem; font-weight: 750; }
+.role { margin-left: .4rem; font-weight: 400; }
+.detail { padding: .25rem 1rem 1rem; border-top: 1px solid var(--line); }
+.detail p, #land p { max-width: 72ch; }
+.detail p:last-child { margin-bottom: 0; }
+.roster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 48rem) {
+  .roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 22rem) {
+  .roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.large-text { font-size: 1.25rem !important; }
+}
+.roster ul { margin: .3rem 0 0; padding: 0; list-style: none; }
+footer { border-block-start: .25rem solid var(--gold); background: var(--unc-blue); color: white; padding-block: clamp(1.5rem, 5vw, 4rem); }
+footer p { margin: .45rem 0; }
+footer a { color: var(--gold); display: inline-block; margin: .2rem 1rem .2rem 0; }
+nav a:hover, nav a:focus-visible { border-block-end-color: var(--gold); }
+h2 { color: var(--text); }
+main > section > .wrap > h2 { text-align: center; margin-block-end: 1.5rem; }
+#artists-title,
+#welcome-title,
+#personnel-title {
+  color: var(--text);
+  background: transparent;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: .25em .5em;
+}
+#land p { margin-inline: auto; }
+summary { color: var(--text); }
+.ensemble-name { margin: 0 0 .35rem; font-size: 1rem; font-weight: 700; }
+.pieces .piece-title { margin: 0; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.25rem); }
+
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block-start: .75rem;
+}
+.profile-photo {
+  display: block;
+  width: min(100%, 9rem);
+  height: auto;
+}
+.profile-copy {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.profile-copy > :first-child { margin-top: 0; }
+
+.event-grid,
+.ad-grid {
+  display: grid;
+  gap: 1rem;
+}
+.event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.event-card,
+.ad-placeholder,
+.survey-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.event-card { padding: 1.25rem; border-block-start: .25rem solid var(--gold); }
+.event-card p { margin: .35rem 0; }
+.event-card a { display: inline-block; margin-top: .35rem; font-weight: 700; }
+.ad-carousel {
+  position: relative;
+  overflow: hidden;
+}
+.ad-grid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--navy);
+  padding-bottom: .5rem;
+  scroll-padding-inline: 0;
+}
+.ad-placeholder {
+  flex: 0 0 calc(50% - .5rem);
+  min-height: 10rem;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  border-style: dashed;
+  padding: 1rem;
+  scroll-snap-align: start;
+}
+.all-sponsors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.all-sponsors li {
+  padding: .85rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+.carousel-button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font: 800 1.25rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.carousel-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+.carousel-button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--navy);
+}
+.carousel-status {
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.survey-form {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.survey-form label { display: block; margin-top: .85rem; font-weight: 700; }
+.survey-form input,
+.survey-form select,
+.survey-form textarea {
+  width: 100%;
+  min-height: 44px;
+  margin-top: .35rem;
+  padding: .65rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: #002b49;
+  color: var(--text);
+  font: inherit;
+}
+.survey-form textarea { min-height: 7rem; resize: vertical; }
+.survey-form button {
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: .65rem 1.25rem;
+  border: 2px solid var(--gold);
+  border-radius: .25rem;
+  background: var(--gold);
+  color: #002b49;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 48rem) {
+  .wrap { width: min(94%, 70rem); }
+  .masthead-inner { padding-block: .75rem; }
+  .unc-logo { inline-size: min(100%, 13.5rem); }
+  nav { inline-size: 100%; }
+  nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  nav a { justify-content: center; text-align: center; border: 1px solid var(--line); border-radius: .35rem; }
+  .hero-inner { padding-block: 1.25rem; }
+  .hero-panel { padding: 1.25rem 1rem; border-width: .5rem; }
+  .conducted { max-inline-size: 34ch; margin-inline: auto; }
+  .profile { gap: .75rem; }
+  .profile-photo { width: 7.5rem; }
+  .profile-copy { flex-basis: calc(100% - 8.25rem); }
+  summary { line-height: 1.45; }
+  footer a { min-height: 44px; align-items: center; display: inline-flex; margin-inline-end: .75rem; }
+  .event-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 30rem) {
+  body { font-size: 1.125rem; }
+  h1 { font-size: clamp(2.25rem, 12vw, 3.25rem); }
+  h2 { font-size: clamp(1.75rem, 9vw, 2.25rem); }
+  .subtitle { line-height: 1.35; }
+  .when, .venue, .conducted { line-height: 1.5; }
+  nav ul { grid-template-columns: minmax(0, 1fr); }
+  .profile-photo { width: min(42vw, 8rem); }
+  .profile-copy { flex-basis: 100%; }
+  .roster { gap: 1.25rem; }
+  .piece-card { padding-inline: .85rem; }
+  .ad-placeholder { flex-basis: 100%; }
+  .all-sponsors { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (forced-colors: active) {
+  a, summary, nav a { text-decoration: underline; }
+  .hero-panel, .piece-card, details { border: 1px solid CanvasText; }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: black; font-size: 11pt; }
+  .masthead, .hero, nav, .text-size-button, .skip, .carousel-controls,
+  #upcoming, #survey, #advertisements, footer, .profile-photo { display: none !important; }
+  main > section { padding-block: 1rem; background: white !important; color: black !important; }
+  details { background: white !important; border: 1px solid #777; color: black !important; }
+  details::details-content { display: block !important; content-visibility: visible !important; }
+  details:not([open]) > .detail { display: block !important; }
+  summary { color: black !important; }
+  h1, h2, h3, h4, p, li, .credits, .composer, .legend, .role { color: black !important; }
+  a { color: black !important; text-decoration: underline; }
+  .piece-card { background: white !important; border: 1px solid #777; color: black !important; }
+  .wrap { width: 100%; }
+}
