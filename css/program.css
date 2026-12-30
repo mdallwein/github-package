@@ -107,23 +107,30 @@ nav a { display: flex; align-items: center; min-height: 44px; padding: .65rem .7
   white-space: nowrap;
 }
 main > section { padding-block: clamp(2rem, 6vw, 5rem); }
-#program { background: #013c65; }
-#artists { background: #00375e; }
-#translations { background: #00375e; }
-#personnel { background: #00375e; }
-#welcome { background: #013c65; }
-#land { background: #00375e; }
-#upcoming { background: #00375e; }
-#survey { background: #013c65; }
-#advertisements { background: #013c65; }
+#program,
+#artists,
+#translations,
+#program-notes,
+#personnel,
+#welcome,
+#land,
+#upcoming,
+#survey,
+#advertisements {
+  background: #013c65;
+}
+#translations,
+#personnel,
+#land {
+  border-top: 2px solid #f6b000;
+}
 h2 { font-size: clamp(1.875rem, 1.5rem + 2vw, 3.15rem); margin: 0 0 1rem; }
 h3 {font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);margin: 0 0 0.5rem;}
 h4 { font-family: Arvo, Rockwell, Georgia, serif; font-size: 1.05rem; margin: 0; }
-details { background: var(--surface); border: 1px solid var(--line); margin-block: .65rem; }
-#welcome details,
-#translations details {
+details {
   background: #0a4a72;
-  border-color: #6d879d;
+  border: 1px solid #6d879d;
+  margin-block: .65rem;
 }
 .piece-card {
   background: #0a4a72;
