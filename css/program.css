@@ -123,6 +123,9 @@ main > section { padding-block: clamp(2rem, 6vw, 5rem); }
 #upcoming {
   background: #00375e;
 }
+#welcome {
+  padding-block: clamp(6rem, 10vw, 8rem);
+}
 #land {
   background-color: var(--gold);
   background-image: url("../assets/land/hills-new.svg");
