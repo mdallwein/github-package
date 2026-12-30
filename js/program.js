@@ -31,10 +31,10 @@
     return Boolean(target);
   }
 
-  document.addEventListener('click', (event) => {
+  window.addEventListener('click', (event) => {
     const anchor = event.composedPath().find((node) =>
       node && node.tagName === 'A' && node.getAttribute('href')?.startsWith('#')
-    );
+    ) || event.target?.closest?.('a[href^="#"]');
     if (!anchor) return;
 
     const href = anchor.getAttribute('href');
@@ -42,6 +42,7 @@
     if (!id) return;
 
     event.preventDefault();
+    event.stopImmediatePropagation();
     if (scrollToFragment(anchor, id)) return;
 
     const dynamicEvent = id === 'welcome'
@@ -52,5 +53,5 @@
     if (dynamicEvent) {
       document.addEventListener(dynamicEvent, () => scrollToFragment(anchor, id), { once: true });
     }
-  });
+  }, true);
 })();
