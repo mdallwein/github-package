@@ -78,6 +78,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline
   object-fit: cover;
 }
 
+#artists {
+  border-top: 2px solid #f6b000;
+}
+
 .hero-panel { width: min(100%, 61.625rem); text-align: center; background: var(--surface); border: clamp(.5rem, 1.2vw, 1rem) solid var(--surface); box-shadow: 0 8px 56px #0003, inset 0 0 0 2px var(--gold); padding: clamp(1rem, 4vw, 3rem); }
 .brand { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 h1, h2, h3 { font-family: Arvo, Rockwell, Georgia, serif; line-height: 1.09; }
