@@ -124,7 +124,11 @@ main > section { padding-block: clamp(2rem, 6vw, 5rem); }
   background: #00375e;
 }
 #land {
-  background: var(--gold);
+  background-color: var(--gold);
+  background-image: url("../assets/land/hills-new.svg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
   color: var(--navy);
 }
 #land h2,
