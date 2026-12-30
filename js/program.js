@@ -7,7 +7,7 @@
   if (textSize) {
     textSize.addEventListener('click', () => {
       const large = document.body.classList.toggle('large-text');
-      document.documentElement.style.fontSize = large ? '112.5%' : '';
+      document.documentElement.style.fontSize = large ? '150%' : '';
       textSize.setAttribute('aria-pressed', String(large));
       textSize.setAttribute('aria-label', large ? 'Decrease text size' : 'Increase text size');
       textSize.textContent = large ? 'Text size: A-' : 'Text size: A+';
