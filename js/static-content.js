@@ -13,6 +13,7 @@
     const url = welcomeContainer.dataset.welcomeUrl;
     if (!url) throw new Error('welcome-container is missing data-welcome-url');
     welcomeContainer.innerHTML = await fetchText(url);
+    document.dispatchEvent(new CustomEvent('welcome-rendered'));
   }
 
   function resolveAsset(manifestUrl, path) {
