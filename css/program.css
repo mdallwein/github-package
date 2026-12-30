@@ -123,6 +123,14 @@ main > section { padding-block: clamp(2rem, 6vw, 5rem); }
 #upcoming {
   background: #00375e;
 }
+#land {
+  background: var(--gold);
+  color: var(--navy);
+}
+#land h2,
+#land p {
+  color: var(--navy);
+}
 #translations,
 #personnel,
 #land {
