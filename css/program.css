@@ -170,6 +170,10 @@ summary { cursor: pointer; min-height: 44px; padding: .85rem 1rem; font-weight: 
 #program-notes .detail p {
   max-width: none;
 }
+#welcome .detail p,
+#artists .detail p {
+  max-width: none;
+}
 .detail p:last-child { margin-bottom: 0; }
 .roster {
   display: grid;
