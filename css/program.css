@@ -122,7 +122,7 @@ h4 { font-family: Arvo, Rockwell, Georgia, serif; font-size: 1.05rem; margin: 0;
 details { background: var(--surface); border: 1px solid var(--line); margin-block: .65rem; }
 #welcome details,
 #translations details {
-  background: #cdcdcd;
+  background: #0a4a72;
   border-color: #6d879d;
 }
 .piece-card {
