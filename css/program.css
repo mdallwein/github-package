@@ -269,15 +269,105 @@ summary { color: var(--text); }
   scroll-padding-inline: 0;
 }
 .ad-placeholder {
-  flex: 0 0 calc(50% - .5rem);
-  min-height: 10rem;
+  position: relative;
+  flex: 0 0 clamp(17rem, 28vw, 22rem);
+  aspect-ratio: 11 / 17;
   display: grid;
   place-items: center;
   color: var(--muted);
   text-align: center;
-  border-style: dashed;
-  padding: 1rem;
+  overflow: hidden;
+  padding: 0;
   scroll-snap-align: start;
+  background: #fff;
+  transition: transform .2s ease, box-shadow .2s ease;
+  transform-origin: center;
+}
+.ad-preview-button,
+.all-sponsor-preview {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.ad-preview-button {
+  position: relative;
+  display: block;
+}
+.ad-preview-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ad-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: .65rem;
+  background: #002b49e6;
+  color: #fff;
+  font-weight: 700;
+}
+.ad-sponsor-link {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  padding: .35rem .55rem;
+  background: #002b49e6;
+  color: var(--gold);
+  font-weight: 700;
+}
+.all-sponsors .ad-sponsor-link {
+  position: static;
+  display: inline-block;
+  margin: .35rem;
+}
+.all-sponsor-preview {
+  display: grid;
+  place-items: center;
+  gap: .5rem;
+  padding: .75rem;
+}
+.all-sponsor-preview img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.ad-preview-dialog {
+  width: min(94vw, 52rem);
+  height: min(94vh, 52rem);
+  max-width: none;
+  max-height: none;
+  padding: 1rem;
+  border: 2px solid var(--gold);
+  background: #002b49;
+  color: #fff;
+}
+.ad-preview-dialog::backdrop {
+  background: #000c;
+}
+.ad-preview-dialog img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ad-preview-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: .5rem;
+  inset-inline-end: .5rem;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font: 800 1.5rem/1 Arial, sans-serif;
+  cursor: pointer;
 }
 .all-sponsors {
   display: grid;
@@ -384,8 +474,17 @@ summary { color: var(--text); }
   .profile-copy { flex-basis: 100%; }
   .roster { gap: 1.25rem; }
   .piece-card { padding-inline: .85rem; }
-  .ad-placeholder { flex-basis: 100%; }
+  .ad-placeholder { flex-basis: min(88vw, 22rem); }
   .all-sponsors { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (hover: hover) {
+  .ad-placeholder:hover,
+  .ad-placeholder:focus-within {
+    transform: scale(1.05);
+    z-index: 2;
+    box-shadow: 0 8px 24px #0008;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

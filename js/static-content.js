@@ -38,13 +38,15 @@
   function sponsorMarkup(sponsor, index, manifestUrl) {
     const graphic = resolveAsset(manifestUrl, sponsor.graphic);
     const destination = safeUrl(sponsor.url);
-    const tag = destination ? 'a' : 'div';
     const label = escapeHtml(sponsor.alt || sponsor.name);
     const name = escapeHtml(sponsor.name);
-    return `<${tag}${destination ? ` href="${escapeHtml(destination)}"` : ''} class="ad-placeholder" aria-label="${label}">
-      <img src="${escapeHtml(graphic)}" alt="${label}" loading="lazy" width="640" height="360">
-      <span>${name}</span>
-    </${tag}>`;
+    return `<div class="ad-placeholder" aria-label="${label}">
+      <button type="button" class="ad-preview-button" data-preview-src="${escapeHtml(graphic)}" data-preview-alt="${label}" aria-label="View ${label} full size">
+        <img src="${escapeHtml(graphic)}" alt="${label}" loading="lazy" width="1100" height="1700">
+        <span class="ad-name">${name}</span>
+      </button>
+      ${destination ? `<a class="ad-sponsor-link" href="${escapeHtml(destination)}">Visit sponsor</a>` : ''}
+    </div>`;
   }
 
   async function loadSponsors() {
@@ -62,10 +64,14 @@
     const list = manifest.sponsors.map((sponsor) => {
       const logo = resolveAsset(manifestUrl, sponsor.logo);
       const destination = safeUrl(sponsor.url);
-      const tag = destination ? 'a' : 'span';
       const label = escapeHtml(sponsor.alt || sponsor.name);
       const name = escapeHtml(sponsor.name);
-      return `<li><${tag}${destination ? ` href="${escapeHtml(destination)}"` : ''}><img src="${escapeHtml(logo)}" alt="${label}" loading="lazy" width="240" height="90"><span>${name}</span></${tag}></li>`;
+      return `<li>
+        <button type="button" class="all-sponsor-preview" data-preview-src="${escapeHtml(resolveAsset(manifestUrl, sponsor.graphic))}" data-preview-alt="${label}" aria-label="View ${label} full size">
+          <img src="${escapeHtml(logo)}" alt="${label}" loading="lazy" width="240" height="90"><span>${name}</span>
+        </button>
+        ${destination ? `<a class="ad-sponsor-link" href="${escapeHtml(destination)}">Visit sponsor</a>` : ''}
+      </li>`;
     }).join('');
 
     sponsorContainer.innerHTML = `
@@ -81,6 +87,10 @@
           <h3 id="all-sponsors-title">All Sponsors</h3>
           <ul class="all-sponsors">${list}</ul>
         </section>
+        <dialog id="ad-preview-dialog" class="ad-preview-dialog" aria-label="Full-size advertisement preview">
+          <button type="button" class="ad-preview-close" aria-label="Close full-size preview">&times;</button>
+          <img id="ad-preview-image" src="" alt="">
+        </dialog>
       </div>`;
     document.dispatchEvent(new CustomEvent('sponsors-rendered'));
   }
@@ -90,5 +100,30 @@
     message.className = 'static-content-error';
     message.textContent = error.message;
     (sponsorContainer || welcomeContainer || document.body).prepend(message);
+  });
+
+  document.addEventListener('click', (event) => {
+    const previewButton = event.target.closest('.ad-preview-button, .all-sponsor-preview');
+    if (!previewButton) return;
+
+    const dialog = document.getElementById('ad-preview-dialog');
+    const image = document.getElementById('ad-preview-image');
+    if (!dialog || !image) return;
+
+    image.src = previewButton.dataset.previewSrc;
+    image.alt = previewButton.dataset.previewAlt || '';
+    dialog.showModal();
+  });
+
+  document.addEventListener('click', (event) => {
+    const closeButton = event.target.closest('.ad-preview-close');
+    if (!closeButton) return;
+    const dialog = document.getElementById('ad-preview-dialog');
+    if (dialog) dialog.close();
+  });
+
+  document.addEventListener('click', (event) => {
+    const dialog = event.target.closest('#ad-preview-dialog');
+    if (dialog && event.target === dialog) dialog.close();
   });
 })();
