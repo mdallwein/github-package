@@ -1,6 +1,6 @@
 {
   "sponsors": [
-    {"name": "Midnight Oil", "logo": "https://storage.googleapis.com/pva-public-images/program-ads/midnightoil.png", "graphic": "https://storage.googleapis.com/pva-public-images/program-ads/midnightoil.png", "url": "", "alt": "Midnight Oil advertisement"},
+    {"name": "Midnight Oil", "logo": "https://storage.googleapis.com/pva-public-images/program-ads/midnightoil.png", "graphic": "../assets/ads/graphics/midnightoil.png", "url": "", "alt": "Midnight Oil advertisement"},
     {"name": "Sponsor 2", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 2 logo placeholder"},
     {"name": "Sponsor 3", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 3 logo placeholder"},
     {"name": "Sponsor 4", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 4 logo placeholder"},
