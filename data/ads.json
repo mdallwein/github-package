@@ -4,11 +4,6 @@
     {"name": "Sponsor 2", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 2 logo placeholder"},
     {"name": "Sponsor 3", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 3 logo placeholder"},
     {"name": "Sponsor 4", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 4 logo placeholder"},
-    {"name": "Sponsor 5", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 5 logo placeholder"},
-    {"name": "Sponsor 6", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 6 logo placeholder"},
-    {"name": "Sponsor 7", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 7 logo placeholder"},
-    {"name": "Sponsor 8", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 8 logo placeholder"},
-    {"name": "Sponsor 9", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 9 logo placeholder"},
-    {"name": "Sponsor 10", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 10 logo placeholder"}
+    {"name": "Sponsor 5", "logo": "../assets/ads/logos/sponsor-placeholder.svg", "graphic": "../assets/ads/graphics/sponsor-placeholder.svg", "url": "", "alt": "Sponsor 5 logo placeholder"}
   ]
 }

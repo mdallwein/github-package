@@ -270,7 +270,7 @@ summary { color: var(--text); }
 }
 .ad-placeholder {
   position: relative;
-  flex: 0 0 clamp(17rem, 28vw, 22rem);
+  flex: 0 0 calc(50% - .5rem);
   aspect-ratio: 11 / 17;
   display: grid;
   place-items: center;
@@ -371,14 +371,14 @@ summary { color: var(--text); }
 }
 .all-sponsors {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: .75rem;
   margin-top: 1.5rem;
   padding: 0;
   list-style: none;
 }
 .all-sponsors li {
-  padding: .85rem;
+  padding: .55rem;
   border: 1px solid var(--line);
   background: var(--surface);
 }
@@ -461,6 +461,8 @@ summary { color: var(--text); }
   summary { line-height: 1.45; }
   footer a { min-height: 44px; align-items: center; display: inline-flex; margin-inline-end: .75rem; }
   .event-grid { grid-template-columns: minmax(0, 1fr); }
+  .ad-placeholder { flex-basis: 100%; }
+  .all-sponsors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 30rem) {
@@ -474,8 +476,8 @@ summary { color: var(--text); }
   .profile-copy { flex-basis: 100%; }
   .roster { gap: 1.25rem; }
   .piece-card { padding-inline: .85rem; }
-  .ad-placeholder { flex-basis: min(88vw, 22rem); }
-  .all-sponsors { grid-template-columns: minmax(0, 1fr); }
+  .ad-placeholder { flex-basis: 100%; }
+  .all-sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (hover: hover) {
