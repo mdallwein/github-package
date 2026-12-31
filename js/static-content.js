@@ -37,15 +37,11 @@
 
   function sponsorMarkup(sponsor, index, manifestUrl) {
     const graphic = resolveAsset(manifestUrl, sponsor.graphic);
-    const destination = safeUrl(sponsor.url);
     const label = escapeHtml(sponsor.alt || sponsor.name);
-    const name = escapeHtml(sponsor.name);
     return `<div class="ad-placeholder" aria-label="${label}">
       <button type="button" class="ad-preview-button" data-preview-src="${escapeHtml(graphic)}" data-preview-alt="${label}" aria-label="View ${label} full size">
         <img src="${escapeHtml(graphic)}" alt="${label}" loading="lazy" width="1100" height="1700">
-        <span class="ad-name">${name}</span>
       </button>
-      ${destination ? `<a class="ad-sponsor-link" href="${escapeHtml(destination)}">Visit sponsor</a>` : ''}
     </div>`;
   }
 
