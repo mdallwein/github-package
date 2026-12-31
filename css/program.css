@@ -229,6 +229,9 @@ summary { color: var(--text); }
   width: min(100%, 9rem);
   height: auto;
 }
+#welcome .profile-photo {
+  width: min(100%, 12rem);
+}
 .profile-copy {
   flex: 1 1 18rem;
   min-width: 0;
